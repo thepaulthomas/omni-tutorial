@@ -1,0 +1,18 @@
+catalogVersion: 1
+targets:
+  models/bathroom_model.json:
+    type: model
+  models/bedroom_model.json:
+    type: model
+  models/kitchen_model.json:
+    type: model
+  models/living_room_model.json:
+    type: model
+  thermostats/bathroom.json:
+    type: config
+  thermostats/bedroom.yaml:
+    type: config
+  thermostats/kitchen.yaml:
+    type: config
+  thermostats/living_room.json:
+    type: config

@@ -1,4 +1,5 @@
 {
+  "$schema": "omni:relative/../models/bathroom_model.json?schema=0.0.0",
   "name": "Bathroom",
   "schedule": {
     "Monday": {

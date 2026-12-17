@@ -1,0 +1,72 @@
+{
+  "$schema": "https://schemas.omni-clm.com/model/v1/schema",
+  "baseSchema": {
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "additionalProperties": false,
+    "description": "Configuration for a thermostat device including its name and weekly temperature schedule",
+    "properties": {
+      "name": {
+        "description": "Human-readable name of the thermostat/room",
+        "type": "string"
+      },
+      "schedule": {
+        "additionalProperties": false,
+        "description": "Weekly schedule of temperature set points, keyed by day of week",
+        "minProperties": 1,
+        "patternProperties": {
+          "^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$": {
+            "additionalProperties": false,
+            "description": "Mapping of time of day (HH:MM, 24-hour format) to target temperature",
+            "patternProperties": {
+              "^([01]\\d|2[0-3]):[0-5]\\d$": {
+                "description": "Target temperature at this time",
+                "maximum": 40,
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          }
+        },
+        "propertyNames": {
+          "enum": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "name",
+      "schedule"
+    ],
+    "title": "ThermostatSchedule",
+    "type": "object"
+  },
+  "baseVersion": "0.0.0",
+  "description": "Configuration for a thermostat device including its name and weekly temperature schedule",
+  "migrations": [
+    {
+      "description": "Convert temperature values in the weekly schedule from Celsius to Fahrenheit.",
+      "steps": [
+        {
+          "args": {
+            "gain": 1.8,
+            "offset": 32
+          },
+          "description": "Convert all schedule temperature set points from Celsius to Fahrenheit (F = C * 1.8 + 32), also adjusting the min/max bounds in the schema.",
+          "functionName": "scale",
+          "scope": "/schedule/.*/.*"
+        }
+      ],
+      "to": "0.1.0"
+    }
+  ],
+  "name": "ThermostatSchedule"
+}

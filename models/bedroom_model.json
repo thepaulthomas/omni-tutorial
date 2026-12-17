@@ -1,0 +1,65 @@
+{
+  "$schema": "https://schemas.omni-clm.com/model/v1/schema",
+  "baseSchema": {
+    "$schema": "https://json-schema.org/draft-07/schema",
+    "additionalProperties": false,
+    "definitions": {
+      "daySchedule": {
+        "additionalProperties": {
+          "description": "Target temperature at the given time",
+          "type": "number"
+        },
+        "description": "Mapping of time-of-day (HH:MM) to target temperature",
+        "propertyNames": {
+          "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+        },
+        "type": "object"
+      }
+    },
+    "description": "Configuration for a thermostat's name and weekly temperature schedule",
+    "properties": {
+      "name": {
+        "description": "Human-readable name of the thermostat/room",
+        "type": "string"
+      },
+      "schedule": {
+        "additionalProperties": false,
+        "description": "Weekly schedule mapping each day of the week to a set of time/temperature pairs",
+        "properties": {
+          "Friday": {
+            "$ref": "#/definitions/daySchedule"
+          },
+          "Monday": {
+            "$ref": "#/definitions/daySchedule"
+          },
+          "Saturday": {
+            "$ref": "#/definitions/daySchedule"
+          },
+          "Sunday": {
+            "$ref": "#/definitions/daySchedule"
+          },
+          "Thursday": {
+            "$ref": "#/definitions/daySchedule"
+          },
+          "Tuesday": {
+            "$ref": "#/definitions/daySchedule"
+          },
+          "Wednesday": {
+            "$ref": "#/definitions/daySchedule"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "required": [
+      "name",
+      "schedule"
+    ],
+    "title": "ThermostatScheduleConfig",
+    "type": "object"
+  },
+  "baseVersion": "0.0.0",
+  "description": "Configuration for a thermostat's name and weekly temperature schedule",
+  "migrations": [],
+  "name": "ThermostatScheduleConfig"
+}

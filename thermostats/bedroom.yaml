@@ -1,8 +1,9 @@
+$schema: omni:relative/../models/bedroom_model.json?schema=0.0.0
 name: Bedroom
 schedule:
   Monday:
-    "07:00": 20
-    "22:00": 15
+    07:00: 20
+    22:00: 15
   Saturday:
-    "09:00": 20
-    "25:00": 15
+    09:00: 20
+    25:00: 15
